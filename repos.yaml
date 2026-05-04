@@ -1,0 +1,20 @@
+# Engineering Health Report — repos in scope
+#
+# Edit this file to point at the 5-10 repos you want analyzed.
+# The agent reads this file from inside its container (it's mounted read-only).
+
+org: your-github-org
+
+repos:
+  - https://github.com/pinggolf/is-packer-backend
+  - https://github.com/pinggolf/is-packer-frontend
+  - https://github.com/pinggolf/is-packer-database
+
+# Lookback window for the report (in days)
+lookback_days: 7
+
+# Optional thresholds — used in the "needs attention" section of the report
+thresholds:
+  stale_pr_days: 5            # PRs open this long without a review = flag
+  long_review_hours: 48       # PRs that took longer than this to first review
+  ci_failure_rate_pct: 20     # repos with CI failure rate above this = flag
